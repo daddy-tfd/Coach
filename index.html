@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Coach Reward</title>
+    <!-- Google Fonts for typography matching the screenshot -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            height: 100dvh; /* Dynamic viewport height for modern mobile browsers */
+            overflow: hidden; /* Prevents scrolling */
+            padding: 12px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 380px; /* Snug fit for mobile views */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Spreads components evenly to fill the screen precisely */
+            padding: 5px 0;
+        }
+
+        /* Header / Logo */
+        header {
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            text-indent: 10px;
+        }
+
+        /* Hero Text Section */
+        .hero-section {
+            text-align: center;
+        }
+
+        .exclusive-offer {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888888;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 1.15;
+            color: #111111;
+            margin-bottom: 4px;
+        }
+
+        .sub-headline {
+            font-size: 13px;
+            color: #666666;
+        }
+
+        /* Black Reward Card */
+        .reward-card {
+            background-color: #111111;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: left;
+            color: #ffffff;
+            position: relative;
+            aspect-ratio: 1.586 / 1; /* Standard credit card ratio */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .card-header .right-text {
+            text-align: right;
+            color: #888888;
+            font-size: 9px;
+            line-height: 1.2;
+        }
+
+        .reward-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888888;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .reward-amount {
+            font-size: 42px;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .card-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-footer .left-text {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666666;
+        }
+
+        .heart-icon {
+            background-color: #222222;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-icon svg {
+            width: 14px;
+            height: 14px;
+            fill: #888888;
+        }
+
+        /* Divider Line */
+        .divider {
+            border-top: 1px solid #eeeeee;
+            width: 100%;
+        }
+
+        /* How it Works List */
+        .steps-section {
+            text-align: left;
+        }
+
+        .steps-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888888;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            background-color: #000000;
+            color: #ffffff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 14px;
+            color: #111111;
+            font-weight: 500;
+        }
+
+        /* Bottom Interactive Elements Wrapper */
+        .footer-action-area {
+            width: 100%;
+        }
+
+        /* Call To Action Button */
+        .cta-button {
+            display: block;
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        /* Disclaimer and Trustpilot */
+        .disclaimer {
+            font-size: 11px;
+            color: #999999;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .trustpilot-container {
+            border-top: 1px solid #f5f5f5;
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trustpilot-stars {
+            display: flex;
+            gap: 4px;
+        }
+
+        .star-box {
+            width: 18px;
+            height: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .star-box.green { background-color: #00b67a; }
+        .star-box.grey { background-color: #dbdbdb; }
+
+        .star-box svg {
+            width: 12px;
+            height: 12px;
+            fill: #ffffff;
+        }
+
+        .trustpilot-logo {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: #000000;
+            letter-spacing: -0.5px;
+        }
+
+        .trustpilot-logo svg {
+            width: 16px;
+            height: 16px;
+            fill: #00b67a;
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo -->
+        <header>
+            <div class="logo">Coach</div>
+        </header>
+
+        <!-- Headline Area -->
+        <div class="hero-section">
+            <div class="exclusive-offer">Exclusive Offer</div>
+            <h1>Claim Your<br>$750 Coach Reward</h1>
+            <p class="sub-headline">Complete the steps below to unlock your reward.</p>
+        </div>
+
+        <!-- The Reward Card -->
+        <div class="reward-card">
+            <div class="card-header">
+                <div>Coach</div>
+                <div class="right-text">Digital<br>Reward</div>
+            </div>
+            <div class="reward-label">Reward Value</div>
+            <div class="reward-amount">$750</div>
+            <div class="card-footer">
+                <div class="left-text">Coach Card</div>
+                <div class="heart-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.5 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- How It Works Section -->
+        <div class="steps-section">
+            <div class="steps-title">How It Works</div>
+            
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-text">Click "Continue to Next Step"</div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-text">Enter your email</div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-text">Complete 4–6 Sponsored Deals</div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-text">Claim your Reward</div>
+            </div>
+        </div>
+
+        <!-- Bottom Fixed Action Area -->
+        <div class="footer-action-area">
+            <!-- CTA Button with your Affiliate Link -->
+            <a href="https://linkthem.net/aff_c?offer_id=3634&aff_id=180087" class="cta-button">
+                Continue to Next Step &rarr;
+            </a>
+
+            <!-- Bottom Disclaimer -->
+            <p class="disclaimer">Completion of sponsored deals is required to claim your reward.</p>
+
+            <!-- Trustpilot Footer Badge -->
+            <div class="trustpilot-container">
+                <div class="trustpilot-logo">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    Trustpilot
+                </div>
+                <div class="trustpilot-stars">
+                    <div class="star-box green"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+                    <div class="star-box green"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+                    <div class="star-box green"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+                    <div class="star-box green"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+                    <div class="star-box grey"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
